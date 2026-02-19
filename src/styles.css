@@ -1,0 +1,300 @@
+:root {
+  --bg: #ebe7de;
+  --panel: #f8f5ef;
+  --ink: #1f2933;
+  --muted: #52606d;
+  --accent: #0f766e;
+  --border: #d9cfc1;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 20%, rgba(194, 65, 12, 0.14), transparent 30%),
+    radial-gradient(circle at 90% 80%, rgba(15, 118, 110, 0.14), transparent 34%),
+    var(--bg);
+}
+
+.app {
+  width: calc(100vw - 24px);
+  height: calc(100vh - 24px);
+  margin: 12px;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 12px;
+}
+
+.panel,
+.viz {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 14px 30px rgba(31, 41, 51, 0.08);
+  min-height: 0;
+}
+
+.panel {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.08;
+}
+
+.sub,
+.hint {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.35;
+  font-size: 0.92rem;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.yearRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+}
+
+.pill {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  padding: 4px 10px;
+  min-width: 74px;
+  text-align: center;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #0e8077;
+}
+
+select {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 10px;
+  font: inherit;
+  background: #fff;
+  color: var(--ink);
+}
+
+.viz {
+  overflow: hidden;
+}
+
+.legendList {
+  margin: 0;
+  padding-left: 16px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.legendBubbleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.legendBubble {
+  display: inline-block;
+  border-radius: 999px;
+  border: 1px solid rgba(84, 99, 125, 0.35);
+  background: radial-gradient(circle at 30% 30%, #f6fbff 0%, #b2c8de 45%, #7d9fbe 100%);
+  flex: 0 0 auto;
+}
+
+.colorBar {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(84, 99, 125, 0.26);
+  background: linear-gradient(
+    90deg,
+    hsl(238deg 75% 32%) 0%,
+    hsl(180deg 75% 32%) 40%,
+    hsl(126deg 75% 32%) 72%,
+    hsl(11deg 75% 32%) 100%
+  );
+}
+
+.colorBarScale {
+  margin-top: 5px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.loading {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.orbTooltip {
+  min-width: 290px;
+  padding: 14px 16px;
+  border: 1px solid rgba(84, 99, 125, 0.28);
+  border-radius: 12px;
+  background: rgba(248, 245, 239, 0.92);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 12px 28px rgba(31, 41, 51, 0.16);
+  color: #1f2933;
+  pointer-events: none;
+}
+
+.orbTooltipAnchor {
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}
+
+.highlightTooltipAnchor {
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}
+
+.orbTooltip h4 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.orbTooltip p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  color: #445062;
+}
+
+.highlightTooltip {
+  min-width: 310px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 47, 110, 0.45);
+  border-radius: 12px;
+  background: rgba(255, 247, 251, 0.93);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 14px 30px rgba(31, 41, 51, 0.16);
+  color: #1f2933;
+  pointer-events: none;
+}
+
+.highlightTooltip h4 {
+  margin: 0 0 7px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.highlightTooltip p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.35;
+  color: #445062;
+}
+
+.axisLabel {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(84, 99, 125, 0.22);
+  background: rgba(248, 245, 239, 0.9);
+  color: #4b5f7d;
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 18px rgba(31, 41, 51, 0.1);
+}
+
+.axisTick {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(84, 99, 125, 0.13);
+  background: rgba(248, 245, 239, 0.72);
+  color: #5e6f88;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.viewPresetBar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.viewPresetBtn {
+  pointer-events: auto;
+  border: 1px solid rgba(84, 99, 125, 0.28);
+  border-radius: 9px;
+  background: rgba(248, 245, 239, 0.9);
+  color: #33475f;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 7px 10px;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(31, 41, 51, 0.09);
+}
+
+.viewPresetBtn:hover {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+@media (max-width: 980px) {
+  .app {
+    width: calc(100vw - 12px);
+    height: auto;
+    min-height: calc(100vh - 12px);
+    margin: 6px;
+    grid-template-columns: 1fr;
+  }
+
+  .viz {
+    min-height: 68vh;
+  }
+}
